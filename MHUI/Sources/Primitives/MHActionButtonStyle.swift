@@ -2,6 +2,8 @@ import SwiftUI
 
 /// A restrained button style for primary, secondary, quiet, and destructive actions.
 public struct MHActionButtonStyle: ButtonStyle {
+    @Environment(\.mhPresentation)
+    private var mhPresentation
     @Environment(\.mhTheme)
     private var theme
     @Environment(\.mhGlassPolicy)
@@ -29,10 +31,11 @@ public struct MHActionButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         let style = theme.resolvedActionButtonStyle(
-            for: role,
+            for: mhPresentation == .plain && configuration.role == .destructive ? .destructive : role,
             context: adaptiveLayoutContext,
             glassPolicy: glassPolicy,
-            reduceTransparency: accessibilityReduceTransparency
+            reduceTransparency: accessibilityReduceTransparency,
+            presentation: mhPresentation
         )
         let presentation = theme.resolvedActionPresentation(
             actionPresentation,

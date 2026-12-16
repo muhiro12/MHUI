@@ -11,7 +11,7 @@ struct MHResolvedRowChromeStyle: Sendable, Equatable {
         for scope: MHRowChromeScope
     ) -> Self {
         switch scope {
-        case .standalone:
+        case .standalone, .stack:
             self
         case .grouped:
             .init(

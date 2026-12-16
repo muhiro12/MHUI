@@ -1,5 +1,22 @@
 import SwiftUI
 
+extension MHPresentation {
+    func textRole(for role: MHTextRole) -> MHTextRole {
+        guard self == .plain else {
+            return role
+        }
+
+        switch role {
+        case .summaryTitle:
+            return .bodyStrong
+        case .sectionTitle:
+            return .metadata
+        default:
+            return role
+        }
+    }
+}
+
 extension MHTheme {
     func resolvedTextStyle(
         for role: MHTextRole,

@@ -1,6 +1,8 @@
 import SwiftUI
 
 private struct MHInputChromeModifier: ViewModifier {
+    @Environment(\.mhPresentation)
+    private var presentation
     @Environment(\.mhTheme)
     private var theme
     @Environment(\.colorScheme)
@@ -23,8 +25,8 @@ private struct MHInputChromeModifier: ViewModifier {
         content
             .scrollContentBackground(.hidden)
             .foregroundStyle(MHTextForegroundStyle(role: .primaryText))
-            .padding(.horizontal, style.horizontalPadding)
-            .padding(.vertical, style.verticalPadding)
+            .padding(.horizontal, presentation == .plain ? theme.spacing.inline : style.horizontalPadding)
+            .padding(.vertical, presentation == .plain ? theme.spacing.inline : style.verticalPadding)
             .frame(minHeight: style.minimumHeight)
             .background {
                 MHSurfaceFill(

@@ -30,7 +30,7 @@ public struct MHGroupedRows<Content: View>: View {
                         subviews[index]
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .environment(\.mhRowChromeScope, .grouped)
-                            .mhRowChrome(style.rowChrome, scope: .standalone)
+                            .mhRowChrome(style.rowChrome, scope: .stack)
 
                         if index != lastIndex {
                             separator(style: style)

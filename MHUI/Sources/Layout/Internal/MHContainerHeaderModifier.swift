@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct MHContainerHeaderModifier: ViewModifier {
+    @Environment(\.mhPresentation)
+    private var presentation
     @Environment(\.mhTheme)
     private var theme
     @Environment(\.mhAdaptiveLayoutContext)
@@ -17,7 +19,7 @@ struct MHContainerHeaderModifier: ViewModifier {
             : theme.resolvedRowChromeStyle(for: adaptiveLayoutContext).horizontalInset
         content
             .textCase(nil)
-            .listRowInsets(.init(top: 0, leading: inset, bottom: 0, trailing: inset))
+            .listRowInsets(presentation == .plain ? nil : .init(top: 0, leading: inset, bottom: 0, trailing: inset))
         #endif
     }
 }

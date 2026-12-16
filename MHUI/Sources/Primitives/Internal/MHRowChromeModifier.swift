@@ -1,14 +1,33 @@
 import SwiftUI
 
 struct MHRowChromeModifier: ViewModifier {
+    @Environment(\.mhPresentation)
+    private var presentation
+    @Environment(\.mhTheme)
+    private var theme
+    @Environment(\.mhContainerStyle)
+    private var containerStyle
+
     let style: MHResolvedRowChromeStyle
     let scope: MHRowChromeScope
+
+    private var usesNativeInsets: Bool {
+        presentation == .plain && scope == .standalone && containerStyle != nil
+    }
+
+    private var verticalPadding: CGFloat {
+        guard presentation == .plain else {
+            return style.verticalPadding
+        }
+
+        return usesNativeInsets ? 0 : theme.spacing.inline
+    }
 
     private var rowInsets: EdgeInsets? {
         #if os(macOS)
         nil
         #else
-        .init(
+        usesNativeInsets ? nil : .init(
             top: 0,
             leading: style.horizontalInset,
             bottom: 0,
@@ -22,10 +41,10 @@ struct MHRowChromeModifier: ViewModifier {
             content
         } else {
             content
-                .padding(.vertical, style.verticalPadding)
+                .padding(.vertical, verticalPadding)
                 .frame(
                     maxWidth: .infinity,
-                    minHeight: style.minimumHeight,
+                    minHeight: usesNativeInsets ? nil : style.minimumHeight,
                     alignment: .leading
                 )
                 .contentShape(.rect)

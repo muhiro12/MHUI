@@ -3,9 +3,19 @@ extension MHTheme {
         for role: MHButtonRole,
         context: MHAdaptiveLayoutContext,
         glassPolicy: MHGlassPolicy,
-        reduceTransparency: Bool
+        reduceTransparency: Bool,
+        presentation: MHPresentation
     ) -> MHResolvedActionButtonStyle {
-        resolvedActionButtonStyle(
+        if presentation == .plain {
+            var style = quietActionButtonStyle(padding: actionButtonPadding(for: context))
+            style.textRole = role == .primary ? .bodyStrong : .body
+            if role == .destructive {
+                style.foregroundRole = .destructive
+            }
+            return style
+        }
+
+        return resolvedActionButtonStyle(
             for: role,
             context: context,
             glassPolicy: glassPolicy,

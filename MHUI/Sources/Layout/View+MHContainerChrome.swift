@@ -7,7 +7,7 @@ public extension View {
     /// press feedback share one plane. Native chrome retains the theme canvas.
     /// Pass `background: .themed` explicitly to retain a theme-owned list canvas.
     func mhListChrome(_ style: MHContainerStyle = .content) -> some View {
-        mhListChrome(style, background: style == .content ? .native : .themed)
+        modifier(MHListChromeModifier(style: style, background: nil))
     }
 
     /// Chooses an explicit background for a content-style list.
@@ -23,22 +23,11 @@ public extension View {
     /// retain content styling when a split view collapses to a single column.
     /// Background ownership is separate: `.native` preserves a host-provided
     /// sidebar or other platform background instead of painting the theme canvas.
-    @ViewBuilder
     func mhListChrome(
         _ style: MHContainerStyle,
         background: MHContainerBackground
     ) -> some View {
-        switch style {
-        case .native:
-            modifier(MHContainerChromeModifier(style: .native, background: background))
-                .mhTextAppearance(.themed)
-                .environment(\.mhUsesFormSurface, false)
-        case .content:
-            listStyle(.plain)
-                .mhTextAppearance(.themed)
-                .modifier(MHContainerChromeModifier(background: background))
-                .environment(\.mhUsesFormSurface, false)
-        }
+        modifier(MHListChromeModifier(style: style, background: background))
     }
 
     /// Chooses themed native presentation or MHUI content presentation for one form.

@@ -386,6 +386,15 @@ checklist. Apps upgrading from 1.x should start with
 [adoption sample](Examples/MHUIAdoptionSample/Package.swift) can be opened as a
 Swift package and does not require an Xcode project.
 
+### Plain Presentation
+
+Apply `mhPresentation(.plain)` alongside the root theme to prefer themed native
+lists and forms and reduce decoration in stack compositions. The default,
+`.automatic`, respects each screen's choices. Try the **Plain presentation**
+toggle in `MHUIDesignReviewRoot`. See the
+[adoption guide](Designs/Guides/ADOPTION_GUIDE.md#plain-presentation)
+for state ownership and local overrides.
+
 ## Tuning
 
 `MHTheme.standard` is ready to use as a package-owned visual baseline. It keeps

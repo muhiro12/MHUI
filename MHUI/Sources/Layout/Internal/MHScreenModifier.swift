@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct MHScreenModifier<Header: View>: ViewModifier {
+    @Environment(\.mhPresentation)
+    private var presentation
     @Environment(\.mhTheme)
     private var theme
 
@@ -57,7 +59,7 @@ private extension MHScreenModifier {
             content
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, style.horizontalMargin)
-        .padding(.vertical, style.verticalPadding)
+        .padding(.horizontal, presentation == .plain ? nil : style.horizontalMargin)
+        .padding(.vertical, presentation == .plain ? nil : style.verticalPadding)
     }
 }

@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct MHSurfaceInsetModifier: ViewModifier {
+    @Environment(\.mhPresentation)
+    private var presentation
     @Environment(\.mhTheme)
     private var theme
     @Environment(\.mhAdaptiveLayoutContext)
@@ -10,7 +12,7 @@ struct MHSurfaceInsetModifier: ViewModifier {
         let style = theme.resolvedSurfaceInsetStyle(for: adaptiveLayoutContext)
 
         content
-            .padding(.horizontal, style.horizontal)
-            .padding(.vertical, style.vertical)
+            .padding(.horizontal, presentation == .plain ? theme.spacing.control : style.horizontal)
+            .padding(.vertical, presentation == .plain ? theme.spacing.inline : style.vertical)
     }
 }

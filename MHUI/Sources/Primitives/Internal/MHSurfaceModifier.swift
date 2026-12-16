@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct MHSurfaceModifier: ViewModifier {
+    @Environment(\.mhPresentation)
+    private var presentation
     @Environment(\.mhTheme)
     private var theme
     @Environment(\.colorScheme)
@@ -16,7 +18,7 @@ struct MHSurfaceModifier: ViewModifier {
             style: .continuous
         )
         let style = theme.resolvedSurfaceStyle(
-            for: role,
+            for: presentation == .plain ? .muted : role,
             increasedContrast: colorSchemeContrast == .increased
         )
 

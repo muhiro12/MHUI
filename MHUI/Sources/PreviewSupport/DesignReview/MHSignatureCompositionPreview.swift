@@ -391,4 +391,9 @@ private struct MHSignatureNoteSection: View {
     MHSignatureCompositionPreview(context: MHPreviewStyle.context(colorMode: .dark))
 }
 
+#Preview("Design System / Plain") {
+    MHSignatureCompositionPreview(context: MHPreviewStyle.context())
+        .mhPresentation(.plain)
+}
+
 // swiftlint:enable file_types_order one_declaration_per_file

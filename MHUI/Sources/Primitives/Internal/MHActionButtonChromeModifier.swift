@@ -16,7 +16,7 @@ struct MHActionButtonChromeModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         let label = content
-            .mhTextStyle(.bodyStrong, colorRole: style.foregroundRole)
+            .mhTextStyle(style.textRole, colorRole: style.foregroundRole)
             .padding(.horizontal, style.horizontalPadding)
             .padding(.vertical, style.verticalPadding)
             .frame(minWidth: style.minimumHeight, minHeight: style.minimumHeight)

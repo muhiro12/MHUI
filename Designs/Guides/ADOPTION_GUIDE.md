@@ -121,6 +121,43 @@ hexadecimal colors in Swift source.
 Use the standard typography, metrics, and surface treatments consistently.
 Choose the app-wide brand accent pair at the root, not per screen.
 
+## Plain Presentation
+
+An app can offer a single preference across mixed screens. Store the choice
+in the app and apply it to each scene's content alongside the theme.
+
+```swift
+@AppStorage("usePlainDesign") private var usePlainDesign = false
+
+var body: some View {
+    ContentView()
+        .mhTheme(.standard)
+        .mhPresentation(usePlainDesign ? .plain : .automatic)
+}
+```
+
+The default `.automatic` respects the original screen and component choices.
+A local theme inherits the preference. A narrower `.mhPresentation(.automatic)`
+restores the screen's own choices for that subtree. Custom components can read
+`@Environment(\.mhPresentation)`.
+
+- Content lists use native grouping and the themed canvas by default. Explicit
+  background choices remain in force. Content forms keep their fields and use
+  native row spacing. Keep `MHContainerContent` for themed row backgrounds.
+- Stack screens keep their scroll view, grids, content order, and controls.
+  Screen margins use system padding. Summaries and section headings use quieter
+  text styles. Content surfaces use the muted tone and smaller insets.
+- MHUI buttons use text actions even when glass is enabled. Primary actions keep
+  emphasis and destructive actions retain their color. Input boundaries, field
+  states, badges, accessibility labels, and theme colors remain available.
+
+Changing a system list style can recreate rows and reset transient row state.
+Keep drafts, selection, and navigation paths in the enclosing screen or model.
+Bind controls to that state and place navigation destinations outside the
+styled list's rows. Check switching in both directions while editing.
+Host-defined layouts, colors, and explicit SwiftUI styles remain app-owned.
+Keep the same startup appearance configuration across both presentations.
+
 ## Choose Composition by Screen Purpose
 
 Choose a route from the screen's purpose and required interaction semantics,

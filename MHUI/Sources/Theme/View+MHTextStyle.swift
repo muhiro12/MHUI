@@ -1,6 +1,8 @@
 import SwiftUI
 
 private struct MHTextStyleModifier: ViewModifier {
+    @Environment(\.mhPresentation)
+    private var presentation
     @Environment(\.mhTheme)
     private var theme
 
@@ -9,7 +11,7 @@ private struct MHTextStyleModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         let style = theme.resolvedTextStyle(
-            for: role,
+            for: presentation.textRole(for: role),
             colorRole: colorRole
         )
 

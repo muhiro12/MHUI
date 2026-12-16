@@ -3,6 +3,8 @@ import SwiftUI
 
 /// The single app-like entry point for reviewing MHUI as an adopting application.
 public struct MHUIDesignReviewRoot: View {
+    @State private var usesPlainPresentation = false
+
     public var body: some View {
         TabView {
             NavigationStack {
@@ -31,7 +33,14 @@ public struct MHUIDesignReviewRoot: View {
                     Label("Form", systemImage: "list.bullet.rectangle")
                 }
         }
+        .safeAreaInset(edge: .top) {
+            Toggle("Plain presentation", isOn: $usesPlainPresentation)
+                .padding(.horizontal)
+                .padding(.vertical, MHDesignMetrics.standard.spacing.inline)
+                .background(.bar)
+        }
         .mhTheme(MHUIAdoptionSampleTheme.standard)
+        .mhPresentation(usesPlainPresentation ? .plain : .automatic)
     }
 
     public init() {
